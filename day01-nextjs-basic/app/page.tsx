@@ -1,5 +1,4 @@
 import Image from "next/image";
-import TestComponent from "./test/TestComponent";
 
 export default function Home() {
   return (
@@ -64,7 +63,6 @@ export default function Home() {
             Documentation
           </a>
         </div>
-        <TestComponent />
       </main>
     </div>
   );
