@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "eslint-config-prettier": "^10.1.9",
+    "prettier": "3.10.2"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.109.0"
+  }
+}
