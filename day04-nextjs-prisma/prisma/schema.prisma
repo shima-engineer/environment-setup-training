@@ -7,3 +7,8 @@ model instruments {
   id   BigInt @id @default(autoincrement())
   name String
 }
+
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+}
