@@ -1,12 +1,12 @@
 import 'dotenv/config'
-import { PrismaClient } from './generated/prisma/client'
+import { PrismaClient } from './prisma/generated//client'
 import { PrismaPg } from '@prisma/adapter-pg'
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL })
 export const prisma = new PrismaClient({ adapter })
 
 async function main() {
-  const val = await prisma.user.findMany({
+  const val = await prisma.instruments.findMany({
     take: 10,
   })
   console.log(val)

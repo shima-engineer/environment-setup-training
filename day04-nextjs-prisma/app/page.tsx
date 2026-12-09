@@ -1,23 +1,19 @@
-import { createClient } from '@/lib/supabase/server'
-import { Suspense } from 'react'
+import { prisma } from '../index'
 
-async function InstrumentsData() {
-  const supabase = await createClient()
-  const { data: instruments, error } = await supabase
-    .from('instruments')
-    .select()
+export default async function Home() {
+  const users: { id: bigint; name: string }[] =
+    await prisma.instruments.findMany()
 
-  if (error) {
-    return <p>Error loading instruments: {error.message}</p>
-  }
-
-  return <pre>{JSON.stringify(instruments, null, 2)}</pre>
-}
-
-export default function Instruments() {
   return (
-    <Suspense fallback={<div>Loading instruments...</div>}>
-      <InstrumentsData />
-    </Suspense>
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center -mt-16">
+      <h1 className="text-4xl font-bold mb-8 text-[#333333]">Superblog</h1>
+      <ol className="list-decimal list-inside">
+        {users.map((instrument) => (
+          <li key={instrument.id} className="mb-2">
+            {instrument.name}
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
