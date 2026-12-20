@@ -1,31 +1,19 @@
-import { Suspense } from "react";
-import SignUpButton from "./features/auth/components/SignUpButton";
-import "dotenv/config";
-import { PrismaClient } from "../lib/generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import SignInButton from './features/auth/components/SignInButton';
+import UserInfo from './features/auth/components/UserInfo';
+import 'dotenv/config';
+import InstrumentsList from './features/instruments/components/InstrumentsList';
+import { Suspense } from 'react';
 
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
-export const prisma = new PrismaClient({ adapter });
-
-async function InstrumentsData() {
-  const instruments = await prisma.instruments.findMany();
-  console.log(...instruments);
-  return (
-    <pre>
-      {JSON.stringify(instruments, (_, value) =>
-        typeof value === "bigint" ? Number(value) : value,
-      )}
-    </pre>
-  );
-}
-
-export default function Instruments() {
+export default async function Instruments() {
   return (
     <>
-    <Suspense fallback={<div>Loading instruments...</div>}>
-      <InstrumentsData />
-    </Suspense>
-    <SignUpButton />
+      <Suspense fallback={<div>Loading instruments...</div>}>
+        <InstrumentsList />
+      </Suspense>
+      <SignInButton />
+      <Suspense fallback={<div>Loading user info...</div>}>
+        <UserInfo />
+      </Suspense>
     </>
   );
 }
