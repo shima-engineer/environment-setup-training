@@ -5,7 +5,7 @@ async function signInWithEmail() {
 
   const { data, error } = await supabase.auth.signInWithPassword({
     email: 'zennengineer@gmail.com',
-    password: 'mstssk99',
+    password: 'aaaaaaaa',
   });
   if (error) {
     console.error('Error signing in:', error);
