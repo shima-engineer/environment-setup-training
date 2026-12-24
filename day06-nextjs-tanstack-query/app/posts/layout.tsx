@@ -1,6 +1,6 @@
-import { Providers } from './providers'
-import React from 'react'
+import type React from "react";
+import { Providers } from "./providers";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <Providers>{children}</Providers>
+	return <Providers>{children}</Providers>;
 }
