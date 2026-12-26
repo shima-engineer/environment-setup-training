@@ -19,6 +19,7 @@ export default function Home() {
 	} = useQuery({
 		queryKey: ["post-search"],
 		queryFn: () => searchProducts(),
+		staleTime: 60 * 1000,
 	});
 
 	if (error) return <p>Failed to load posts.</p>;
