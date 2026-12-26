@@ -16,7 +16,7 @@ function getQueryClient() {
 export function Providers({ children }: { children: ReactNode }) {
 	return (
 		<QueryClientProvider client={getQueryClient()}>
-			<ReactQueryDevtools initialIsOpen={true} />
+			<ReactQueryDevtools initialIsOpen={false} />
 			{children}
 		</QueryClientProvider>
 	);
